@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     stages {
-        stage('pavan    checkout') {
+        stage('pavan --checkout') {
             steps {
                 echo 'from git'
                git branch: 'main', url: 'https://github.com/Pavangowda166/Java_jenkins_project.git'
