@@ -1,0 +1,39 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('checkout') {
+            steps {
+                echo 'from git'
+               git branch: 'main', url: 'https://github.com/Pavangowda166/Java_jenkins_project.git'
+            }
+        }
+        stage('version check') {
+            steps {
+                echo 'compiling'
+               sh 'mvn --version'
+            }    
+        }
+    
+        stage('compile') {
+            steps {
+                echo 'compiling'
+               sh 'mvn clean compile'
+            }    
+        }
+        
+        stage('test') {
+            steps {
+                echo 'testing'
+               sh 'mvn test'
+            }    
+        }
+        
+        stage('package') {
+            steps {
+                echo 'packaing'
+               sh 'mvn package'
+            }    
+        }
+    }
+}
